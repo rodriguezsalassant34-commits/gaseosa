@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<HTML lang="es">
+<HEAD>
+<meta charset="UTF-8">
+<TITLE>Gaseoza - Bebidas Gaseosas</TITLE>
+</HEAD>
+<BODY BACKGROUND="fondo.jpg" text="white">
+
+  <CENTER>
+    <FONT COLOR="#FF2A55"><h1>GASEOZA - BEBIDAS GASEOSAS</h1></FONT>
+    <FONT COLOR="#FFFFFF"><p><b>¡Sabor explosivo y frescura natural en cada burbuja!</b></p></FONT>
+  </CENTER>
+
+  <HR color="#00BFFF" size="3">
+
+  <!-- BOTONES PARA CAMBIAR DE VIDEO Y BEBIDA -->
+  <CENTER>
+    <p>
+      <button type="button" onclick="mostrarSabor(1)" style="background-color:#FF2A55; color:white; font-size:16px; font-weight:bold; padding:12px 24px; border:2px solid white; border-radius:8px; cursor:pointer;">
+        Ver Video 1 y Gaseoza Fresa
+      </button>
+      &nbsp;&nbsp;&nbsp;
+      <button type="button" onclick="mostrarSabor(2)" style="background-color:#FF8C00; color:white; font-size:16px; font-weight:bold; padding:12px 24px; border:2px solid white; border-radius:8px; cursor:pointer;">
+        Siguiente: Video 2 y Gaseoza Naranja
+      </button>
+    </p>
+  </CENTER>
+
+  <BR>
+
+  <!-- BLOQUE 1: PRIMER VIDEO + BEBIDA DE FRESA -->
+  <DIV id="bloque1">
+    <CENTER>
+      <FONT COLOR="#00E5FF"><h2>COMERCIAL 1: EXPLOSIÓN DE FRESA</h2></FONT>
+      
+      <!-- Primer Video -->
+      <video id="Video,1,mp4" width="480" height="270" controls>
+        <source src="video1.mp4" type="video/mp4">
+        Tu navegador no soporta el video.
+      </video>
+
+      <BR><BR>
+
+      <!-- Información completa de la Bebida 1 -->
+      <table border="2" bordercolor="#FF2A55" cellpadding="20" width="540" bgcolor="#111936">
+        <tr>
+          <td align="center">
+            <FONT COLOR="#FF4D6D"><h2>Gaseoza Fresa Intensa</h2></FONT>
+            <img src="fresa.jpg" width="250" height="270" alt="Gaseoza de Fresa">
+            <FONT COLOR="#FFFFFF">
+              <p><b>Descripción:</b> Una combinación irresistible de agua carbonatada ultra fría con jugo natural de fresas seleccionadas y un toque suave de hojas de menta.</p>
+              <p><b>Ingredientes principales:</b> Agua purificada gasificada, extracto natural de fresa, azúcar de caña, ácido cítrico y esencia natural de menta.</p>
+              <p><b>Ideal para:</b> Días calurosos, reuniones con amigos y refrescarte al instante.</p>
+              <p><b>Presentación:</b> Botella / Vaso 500 ml &nbsp;|&nbsp; <b>Precio:</b> $1.25</p>
+            </FONT>
+          </td>
+        </tr>
+      </table>
+    </CENTER>
+  </DIV>
+
+  <!-- BLOQUE 2: SEGUNDO VIDEO + BEBIDA DE NARANJA -->
+  <DIV id="bloque2" style="display:none;">
+    <CENTER>
+      <FONT COLOR="#00E5FF"><h2>COMERCIAL 2: ENERGÍA CÍTRICA</h2></FONT>
+      
+      <!-- Segundo Video -->
+      <video id="video.2.mp4" width="480" height="270" controls>
+        <source src="video2.mp4" type="video/mp4">
+        Tu navegador no soporta el video.
+      </video>
+
+      <BR><BR>
+
+      <!-- Información completa de la Bebida 2 -->
+      <table border="2" bordercolor="#FFA500" cellpadding="20" width="540" bgcolor="#111936">
+        <tr>
+          <td align="center">
+            <FONT COLOR="#FFA500"><h2>Gaseoza Naranja Cítrica</h2></FONT>
+            <img src="naranja.jpg" width="250" height="270" alt="Gaseoza de Naranja">
+            <FONT COLOR="#FFFFFF">
+              <p><b>Descripción:</b> Bebida gaseosa vibrante elaborada con esencia de naranjas dulces maduradas al sol, cargada de burbujas refrescantes y un aroma cítrico intenso.</p>
+              <p><b>Ingredientes principales:</b> Agua purificada gasificada, concentrado natural de naranja, vitamina C, azúcar de caña y extractos cítricos.</p>
+              <p><b>Ideal para:</b> Acompañar tus comidas favoritas y recargar energía durante el día.</p>
+              <p><b>Presentación:</b> Botella / Vaso 500 ml &nbsp;|&nbsp; <b>Precio:</b> $1.25</p>
+            </FONT>
+          </td>
+        </tr>
+      </table>
+    </CENTER>
+  </DIV>
+  <!-- SCRIPT PARA CAMBIAR ENTRE VIDEO 1 Y VIDEO 2 SIN INTERNET -->
+  <script>
+    function mostrarSabor(numero) {
+      var b1 = document.getElementById("bloque1");
+      var b2 = document.getElementById("bloque2");
+      var v1 = document.getElementById("vid1");
+      var v2 = document.getElementById("vid2");
+
+      if (numero === 1) {
+        b1.style.display = "block";
+        b2.style.display = "none";
+        v2.pause();
+      } else {
+        b1.style.display = "none";
+        b2.style.display = "block";
+        v1.pause();
+      }
+    }
+  </script>
+
+</BODY>
+</HTML>
